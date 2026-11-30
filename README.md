@@ -161,7 +161,8 @@ no containers, no process manager.
 
 - Debian/Ubuntu with systemd
 - `nginx`
-- `python3-certbot-nginx`
+- `certbot` (for TLS; it runs in `certonly --webroot` mode, so the nginx
+  plugin is not needed)
 - `git`, `make`, and a C toolchain (`build-essential`, `python3`) for the
   `sqlite3` native binding
 - `nvm`, or the Node version from [.nvmrc](.nvmrc) installed system-wide. A
@@ -169,6 +170,10 @@ no containers, no process manager.
   under `$NVM_DIR/versions/node` when `node` is off `PATH` and pins the
   absolute path it finds into the systemd unit.
 - A deploy user with `NOPASSWD` sudo, so CD can write `/etc` and restart units
+
+The CD workflow installs any missing apt packages from this list (`git`,
+`make`, `build-essential`, `python3`, `nginx`, `certbot`, plus `curl` and
+`ca-certificates`) before it runs `make deploy`.
 
 Nothing else needs setting up by hand — the deploy clones the repo and installs
 the Node version itself. To see what a host is still missing before deploying
