@@ -6,8 +6,8 @@ An RSS manager, allowing for publishing to a set of managed RSS feeds.
 
 ### Prerequisites
 
-- **Node.js 22** — the version is pinned in [.nvmrc](.nvmrc), and
-  `package.json` requires `>=22.0.0`.
+- **Node.js 24** — [.nvmrc](.nvmrc) pins 24.15.0, which `make setup/js` and
+  the deploy install. `package.json` accepts `>=22.0.0`.
 - **make** — every workflow is wrapped in a target. Run `make` or `make help`
   to list them.
 - A C toolchain, since `sqlite3` builds a native binding. macOS needs the
