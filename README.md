@@ -164,10 +164,11 @@ no containers, no process manager.
 - `python3-certbot-nginx`
 - `git`, `make`, and a C toolchain (`build-essential`, `python3`) for the
   `sqlite3` native binding
-- `nvm`, or the Node version from [.nvmrc](.nvmrc) installed system-wide. A
-  non-interactive SSH shell never sources `nvm.sh`, so the `Makefile` looks
-  under `$NVM_DIR/versions/node` when `node` is off `PATH` and pins the
-  absolute path it finds into the systemd unit.
+- `nvm` (the deploy installs it if missing), or the Node version from
+  [.nvmrc](.nvmrc) installed system-wide. A non-interactive SSH shell never
+  sources `nvm.sh`, so the `Makefile` looks under `$NVM_DIR/versions/node` when
+  `node` is off `PATH` and pins the absolute path it finds into the systemd
+  unit.
 - A deploy user with `NOPASSWD` sudo, so CD can write `/etc` and restart units
 
 Nothing else needs setting up by hand — the deploy clones the repo and installs
@@ -214,10 +215,11 @@ Run on the server, in order:
    fetches and hard-resets it to `origin/main`.
 2. **Re-exec** — `make` re-invokes itself in the deploy directory, so every
    step after the sync runs from the Makefile that was just pulled.
-3. **Node** — sources `nvm.sh` and runs `nvm install && nvm use`, so the
-   version in [.nvmrc](.nvmrc) is present before anything needs it. This is its
-   own `make` invocation, so the next one re-resolves the Node path it may have
-   just created.
+3. **Node** — installs nvm into `$NVM_DIR` if it is missing, sources
+   `nvm.sh`, and runs `nvm install && nvm use`, so the version in
+   [.nvmrc](.nvmrc) is present before anything needs it. This is its own `make`
+   invocation, so the next one re-resolves the Node path it may have just
+   created.
 4. **Check** — `deploy/doctor`, now against the synced tree and installed Node.
 5. **Release** — `npm ci && npm run build`, install both config files, reload
    nginx, restart `spigot.service`, then confirm the unit is actually active,
