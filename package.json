@@ -2,6 +2,7 @@
   "name": "spigot",
   "type": "module",
   "version": "0.1.0",
+  "license": "MIT-0",
   "engines": {
     "node": ">=22.0.0"
   },
