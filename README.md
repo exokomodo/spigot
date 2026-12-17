@@ -286,3 +286,7 @@ make deploy/tls SERVER_NAME=spigot.example.com CERTBOT_EMAIL=you@example.com \
 Confirm with `sudo certbot certificates` and check that
 `/etc/letsencrypt/renewal/spigot.example.com.conf` now reads
 `authenticator = webroot` with no `installer = nginx`.
+
+## License
+
+MIT No Attribution (MIT-0) — see [LICENSE](LICENSE).
